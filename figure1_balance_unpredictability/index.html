@@ -95,6 +95,16 @@
   </p>
 
   <p>
+    The observer uses only previous assignments within the current center,
+    guessing the treatment with fewer assignments and guessing at random when
+    the counts are equal. Knowledge of the allocation procedure and its
+    parameters is not assumed. Correct guesses contribute 1, incorrect guesses
+    0, and tied counts contribute the expected success of 0.5. The tutorial's
+    worked comparison uses this same strategy separately within each center;
+    this figure has a single center.
+  </p>
+
+  <p>
     The plotted coordinates are means of these replicate-level summaries. Monte
     Carlo standard errors are estimated across the independent sequences as
     <code>sd(Z) / sqrt(M)</code>. The horizontal bars show uncertainty in the
@@ -194,8 +204,9 @@
     imbalance, sample size, or alternative guessing strategies.
   </p>
   <p>
-    The convergence strategy guesses the underrepresented treatment and
-    guesses at random when the counts are equal. Consequently, strict
+    This fixed guessing strategy represents limited information. It does not
+    model learning the procedure or measure the most accurate prediction
+    possible with additional information. Strict
     alternation has an unpredictability score of 0.25 under this strategy,
     even though an observer who knows the alternating rule can predict every
     assignment. This score is conditional on the guessing strategy.

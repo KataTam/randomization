@@ -22,10 +22,19 @@ This summary uses enrollment order; it does not explicitly model calendar time.
 
 Unpredictability is one minus the average correct guess probability under the
 Blackwell-Hodges convergence strategy, which guesses the underrepresented
-treatment and guesses at random when the treatment counts are equal.
+treatment using previous assignments within the current center and guesses at
+random when those counts are equal. The observer does not need to know the
+allocation procedure or its parameters. Correct guesses contribute 1,
+incorrect guesses 0, and tied counts contribute the expected success of 0.5.
+This is the same strategy used in the tutorial's worked comparison; the
+single-center figure uses one history, while the multicenter comparison uses
+only the history of the center enrolling the next participant.
 Points closer to the upper left combine better temporal balance under the
 specified criterion with greater unpredictability under this guessing strategy.
 The coordinates depend on the sample size and procedure parameters.
+This fixed guessing rule represents limited information. It does not model
+learning the procedure or measure the most accurate prediction possible with
+additional information.
 
 Files:
 

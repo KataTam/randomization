@@ -23,6 +23,10 @@ Titled *The balance–unpredictability trade-off*, the figure assesses temporal
 balance through the proportion of enrollment steps with absolute cumulative
 treatment count imbalance of at least two. Unpredictability is one minus the
 correct guess probability under the Blackwell-Hodges convergence strategy.
+This strategy uses only previous assignments within the current center,
+guessing the underrepresented treatment and guessing at random at tied counts.
+The manuscript's worked comparison uses the same strategy separately within
+each center; knowledge of the allocation rule is not assumed.
 The coordinates and Monte Carlo intervals are conditional on the specified
 sample size, procedure parameters, and guessing strategy.
 

@@ -41,6 +41,8 @@ sequence_to_ab <- function(sequence) {
   sequence
 }
 
+# Center-local convergence strategy; this illustration has one center.
+# Only previous assignments are used, with expected success 0.5 at tied counts.
 correct_guess_probability <- function(sequence) {
   sequence <- sequence_to_ab(sequence)
   imbalance_before <- 0
