@@ -52,10 +52,12 @@ the baseline, outcome trend, alternative center configuration and selection
 scenario, the treatment effect, analysis models and Monte Carlo uncertainty.
 It runs independently of the manuscript source.
 
-## License
+## Decision Guide
 
 The [decision guide](decision_guide/) includes its vector PDF and native
 LaTeX/TikZ source.
+
+## License
 
 The original tutorial software and accompanying software documentation are
 distributed under the [MIT license](LICENSE). Third party dependencies retain

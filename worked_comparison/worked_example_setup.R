@@ -50,4 +50,3 @@ PS.minimization <- function(Z, n.zero = 8, bc.prob = 0.8, w = NULL){
 set.seed(123142)
 toy$treatment_ps <- PS.minimization(Z = Z, n.zero = n.zero,
                                     bc.prob = bc.prob)
-
