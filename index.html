@@ -29,8 +29,8 @@
     .section-label {
       color: #52606d;
       font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-weight: 400;
+      letter-spacing: 0;
       margin-top: 2rem;
       text-transform: uppercase;
     }
@@ -48,7 +48,10 @@
   <p class="section-label">Figure Information</p>
   <ul>
     <li><a href="figure1_balance_unpredictability/" target="_blank" rel="noopener noreferrer" data-open-tab>Information about Figure 1</a></li>
+    <li><a href="worked_comparison/" target="_blank" rel="noopener noreferrer" data-open-tab>Worked comparison: source code, scenarios and results</a></li>
+    <li><a href="decision_guide/rand_decision_tree.pdf" target="_blank" rel="noopener noreferrer" data-open-tab>Decision guide</a> and <a href="https://github.com/katatam/randomization/tree/main/decision_guide">LaTeX source</a></li>
   </ul>
+  <p>The tutorial software is available under the <a href="LICENSE">MIT license</a>.</p>
   <script>
     document.querySelectorAll("[data-open-tab]").forEach((link) => {
       link.addEventListener("click", (event) => {

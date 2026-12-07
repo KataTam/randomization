@@ -1,0 +1,5 @@
+"group","metric","estimate","mcse"
+"Complete:prognostic:adjusted","power_difference_vs_complete",0,0
+"Pooled_urn:prognostic:adjusted","power_difference_vs_complete",0.013,0.00945008258229326
+"Center_urn:prognostic:adjusted","power_difference_vs_complete",0.0256,0.0094343377799329
+"Minimization:prognostic:adjusted","power_difference_vs_complete",0.0264,0.00938713117231933

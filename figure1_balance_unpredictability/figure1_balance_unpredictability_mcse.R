@@ -131,6 +131,11 @@ procedures <- c(
   "Merged block randomization"
 )
 
+render_only <- "--render-only" %in% commandArgs(trailingOnly = TRUE)
+if (render_only) {
+  simulation_results <- read.csv("figure1_balance_unpredictability_mcse.csv")
+  stopifnot(identical(simulation_results$procedure, procedures))
+} else {
 simulation_results <- lapply(procedures, function(procedure) {
   replicate_results <- t(replicate(
     n_sim,
@@ -154,6 +159,7 @@ simulation_results$unpredictability_lower <- simulation_results$unpredictability
 simulation_results$unpredictability_upper <- simulation_results$unpredictability + 1.96 * simulation_results$unpredictability_mcse
 
 write.csv(simulation_results, "figure1_balance_unpredictability_mcse.csv", row.names = FALSE)
+}
 
 blend_color <- function(x, y, xlim, ylim, lower_left, lower_right, upper_left, upper_right) {
   x_prop <- (x - xlim[1]) / diff(xlim)
@@ -201,8 +207,8 @@ legend_order <- match(
   simulation_results$label
 )
 
-png("balance_unpred_gradient_check.png", width = 7, height = 5.2, units = "in", res = 450)
-par(mar = c(5, 5, 3, 1), xaxs = "i", yaxs = "i")
+draw_figure1 <- function() {
+par(mar = c(5, 5, 3, 1), xaxs = "i", yaxs = "i", font.main = 1)
 
 plot(
   NA,
@@ -282,4 +288,11 @@ legend(
   cex = 0.80
 )
 
+}
+
+png("balance_unpred_gradient_check.png", width = 7, height = 5.2, units = "in", res = 800)
+draw_figure1()
+dev.off()
+cairo_pdf("balance_unpred_gradient_check.pdf", width = 7, height = 5.2)
+draw_figure1()
 dev.off()

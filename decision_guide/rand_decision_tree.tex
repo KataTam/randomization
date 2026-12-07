@@ -1,0 +1,155 @@
+% Native TeX text keeps the figure consistent with the manuscript typography.
+\begin{tikzpicture}[
+  font=\fontsize{10}{12}\selectfont,
+  condition/.style={
+    draw=black!45, fill=black!3, line width=.45pt,
+    text width=5.9cm, minimum height=15mm,
+    align=center, inner xsep=3mm, inner ysep=1.1mm, outer sep=0pt
+  },
+  recommendation/.style={
+    condition, draw=teal!65!black, fill=teal!5
+  },
+  unit/.style={
+    condition, text width=3.9cm, inner xsep=2mm, minimum height=34mm
+  },
+  flow/.style={-{Stealth[length=2mm,width=1.4mm]}, line width=.65pt},
+  check/.style={
+    draw=black!65, fill=black!2, line width=.6pt,
+    text width=13.2cm, align=center,
+    inner xsep=3mm, inner ysep=1.5mm, outer sep=0pt
+  }
+]
+\node[condition, text width=8.2cm, inner xsep=2mm,
+      minimum height=13mm] (study) at (-2.45,6.45) {
+  \textnormal{Will the study randomly\\assign treatments?}
+};
+\node[condition, font=\fontsize{9}{11}\selectfont, text width=3.4cm,
+      inner xsep=2mm, minimum height=18mm] (outside) at (4.9,6.45) {
+  \textnormal{Outside this guide}\\
+  Observational study or\\
+  nonrandomized\\
+  intervention study
+};
+\draw[flow] (study.east) -- node[above] {No} (outside.west);
+
+\node[unit] (within) at (-4.7,3.25) {
+  \textnormal{Within-person units}\\[.6mm]
+  Paired sites: one site\\
+  per treatment, assigned\\
+  at random.\\[.6mm]
+  Multiple sites: consider\\
+  within-person blocking\\
+  or stratification.
+};
+\node[unit] (individual) at (0,3.25) {
+  \textnormal{Individual participants}\\[.6mm]
+  Enrollment overall and\\
+  by center or stratum,\\
+  recruitment timing,\\
+  masking and access to\\
+  allocation history.
+};
+\node[unit] (cluster) at (4.7,3.25) {
+  \textnormal{Clusters}\\[.6mm]
+  Imbalance a concern?\\
+  Compare stratified,\\
+  matched, or covariate-\\
+  constrained allocation.\\[.6mm]
+  Cluster number and size\\
+  inform the assessment.
+};
+\draw[line width=.65pt] (study.south) -- (-2.45,5.15);
+\draw[line width=.65pt] (-4.7,5.15) -- (4.7,5.15);
+\node[anchor=south, font=\fontsize{10}{12}\selectfont] at (.5,5.2)
+  {Yes: unit of randomization};
+\foreach \unit in {within,individual,cluster} {
+  \draw[flow] (\unit.north |- 0,5.15) -- (\unit.north);
+}
+
+\node[font=\fontsize{10}{12}\selectfont, align=center] (panel) at (0,1) {
+  \textnormal{Individually randomized trials: candidate procedures}\\
+  Visible histories favor less predictable parameter settings
+};
+\draw[flow] (individual.south) -- (panel.north);
+
+\node[condition] (c1) at (-3.65,-.35) {
+  Chance imbalance is acceptable at\\
+  planned enrollment, and simple,\\
+  unpredictable allocation is preferred
+};
+\node[recommendation] (r1) at (3.65,-.35) {
+  \textnormal{Complete randomization}
+};
+
+\node[condition, below=1.5mm of c1] (c2) {
+  Tighter final or temporal balance\\
+  is needed under the expected\\
+  recruitment pattern
+};
+\node[recommendation] (r2) at (r1 |- c2) {
+  \textnormal{Restricted randomization}
+};
+
+\node[condition, below=1.5mm of c2] (c3) {
+  Balance needed within centers\\
+  in a multicenter trial, or within\\
+  a few important prognostic strata
+};
+\node[recommendation] (r3) at (r1 |- c3) {
+  \textnormal{Stratified randomization}
+};
+
+\node[condition, below=1.5mm of c3] (c4) {
+  Important prognostic factors.\\
+  Crossing factors with each other\\
+  or center would create sparse strata
+};
+\node[recommendation] (r4) at (r1 |- c4) {
+  \textnormal{Covariate-adaptive randomization}
+};
+
+\node[condition, below=1.5mm of c4] (c5) {
+  Outcome-driven objective and\\
+  enough outcome information available\\
+  before later assignments
+};
+\node[recommendation] (r5) at (r1 |- c5) {
+  \textnormal{Response-adaptive randomization}
+};
+
+\foreach \i in {1,...,5} {
+  \draw[flow] (c\i.east) -- (r\i.west);
+  \draw[line width=.45pt, draw=teal!65!black]
+    (r\i.east) -- (r\i.east -| 7.55,0);
+}
+
+\node[check, anchor=north]
+  (assessment) at ([yshift=-3mm]c5.south -| 0,0) {
+  \textnormal{All designs: assessment across prespecified scenarios}\\[.7mm]
+  \begin{tabular}{@{}l@{\hspace{1.5mm}}>{\raggedright\arraybackslash}p{12.75cm}@{}}
+    \textbullet & Prespecified criteria for treatment allocation and covariate balance are met.\\
+    \textbullet & Selection bias safeguards reflect masking, information access and predictability.\\
+    \textbullet & Bias and coverage are acceptable, type~I error is controlled, and precision or power targets are met.\\
+    \textbullet & Timely data, software and staff support reliable implementation.\\
+    \textbullet & Sample size and analysis reflect independent units, pairing or clustering,
+                 allocation restrictions, and relevant outcome trends.
+  \end{tabular}
+};
+\draw[flow] (within.west) -- (-7.55,3.25)
+  |- (assessment.west);
+\draw[flow, draw=teal!65!black] (cluster.east) -- (7.55,3.25)
+  |- (assessment.east);
+
+\node[recommendation, anchor=north west] (adopt)
+  at ([yshift=-4mm]assessment.south -| c5.west) {
+  \textnormal{Met: document and implement}
+};
+\node[condition, anchor=north east] (revise)
+  at ([yshift=-4mm]assessment.south -| r5.east) {
+  \textnormal{Unmet: revise and reassess}\\
+  Procedure, settings, analysis,\\
+  sample size, or recruitment safeguards
+};
+\draw[flow] (assessment.south) -- ++(0,-2.5mm) -| (adopt.north);
+\draw[flow] (assessment.south) -- ++(0,-2.5mm) -| (revise.north);
+\end{tikzpicture}

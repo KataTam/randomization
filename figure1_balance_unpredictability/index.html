@@ -28,13 +28,14 @@
       margin-bottom: 0.4rem;
     }
     h2 {
+      font-weight: 400;
       font-size: 1.25rem;
       margin-top: 2rem;
     }
     a {
       color: #145ea8;
     }
-    dt { font-weight: 600; margin-top: 1rem; }
+    dt { font-weight: 400; margin-top: 1rem; }
     dd { margin: 0.25rem 0 0; }
     code {
       background: #edf2f7;
@@ -67,6 +68,7 @@
   <p>
     <a href="figure1_balance_unpredictability_mcse.R">Download the R source code</a>,
     <a href="figure1_balance_unpredictability_mcse.csv">download the plotted summary table</a>,
+    <a href="balance_unpred_gradient_check.pdf">download the vector PDF</a>,
     or view the regenerated figure below.
   </p>
 
@@ -76,14 +78,14 @@
   <p>
     Treatment allocation balance describes how closely the numbers assigned to
     each treatment follow the intended allocation ratio. Treatment counts are
-    the numbers themselves; all procedures in this figure target a 1:1 ratio.
+    the numbers themselves. All procedures in this figure target a 1:1 ratio.
   </p>
   <p>
     Temporal imbalance describes unequal treatment representation across
     recruitment periods. Here, temporal balance is assessed using a summary of
     cumulative treatment count imbalance: the difference between the numbers
     assigned to A and B after each enrollment. This summary uses enrollment
-    order; it does not explicitly model calendar time.
+    order. It does not explicitly model calendar time.
   </p>
   <p>
     For each randomization procedure, the script simulates <code>M = 1000</code>
@@ -100,15 +102,15 @@
     the counts are equal. Knowledge of the allocation procedure and its
     parameters is not assumed. Correct guesses contribute 1, incorrect guesses
     0, and tied counts contribute the expected success of 0.5. The tutorial's
-    worked comparison uses this same strategy separately within each center;
-    this figure has a single center.
+    worked comparison uses this same strategy separately within each center.
+    This figure has a single center.
   </p>
 
   <p>
-    The plotted coordinates are means of these replicate-level summaries. Monte
+    The plotted coordinates are means of the summaries calculated for each sequence. Monte
     Carlo standard errors are estimated across the independent sequences as
     <code>sd(Z) / sqrt(M)</code>. The horizontal bars show uncertainty in the
-    imbalance coordinate; the vertical bars show uncertainty in the
+    imbalance coordinate. The vertical bars show uncertainty in the
     unpredictability coordinate. Allocation prefixes from the same sequence are
     not treated as independent observations.
   </p>
@@ -124,7 +126,7 @@
   <p>
     A and B denote the two treatments. All procedures target equal allocation,
     but they differ in how strongly they constrain the sequence. The settings
-    below are those used for the plotted points; exact final balance is not
+    below are those used for the plotted points. Exact final balance is not
     guaranteed by every procedure.
   </p>
   <dl>
@@ -182,7 +184,7 @@
       imbalance at most two.</dd>
   </dl>
   <p>
-    The package-based procedures use <a href="https://cran.r-project.org/package=randomizeR">randomizeR</a>;
+    The package-based procedures use <a href="https://cran.r-project.org/package=randomizeR">randomizeR</a>.
     MBR uses the <code>BlockMergeGen</code> function in the downloadable script.
     Background is available in
     <a href="https://doi.org/10.1186/s12874-021-01303-z">Berger et al. (2021)</a>.
@@ -193,7 +195,7 @@
     Points closer to the upper left combine better temporal balance under the
     specified imbalance criterion with greater unpredictability under the
     chosen guessing strategy. The horizontal coordinate summarizes cumulative
-    treatment count imbalance during recruitment; covariate balance is not
+    treatment count imbalance during recruitment. Covariate balance is not
     assessed in this figure. The positions of procedures depend on the sample
     size, procedure parameters, and guessing strategy.
   </p>
@@ -211,6 +213,13 @@
     even though an observer who knows the alternating rule can predict every
     assignment. This score is conditional on the guessing strategy.
   </p>
+  <h2>Reproduction and license</h2>
+  <p>The script exports an 800 dpi PNG and a vector PDF. The command
+    <code>Rscript figure1_balance_unpredictability_mcse.R --render-only</code>
+    redraws both from the saved summary table without rerunning simulations.</p>
+  <p>The tutorial software is available under the <a href="../LICENSE">MIT license</a>.
+    OpenAI Codex assisted with development and debugging of the plotting and
+    simulation code. The graphic is calculated from the simulation summaries.</p>
 </main>
 </body>
 </html>

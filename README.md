@@ -40,4 +40,24 @@ That folder includes:
 - `figure1_balance_unpredictability_mcse.csv`: plotted means and Monte Carlo
   standard errors.
 - `balance_unpred_gradient_check.png`: generated Figure 1 image.
+- `balance_unpred_gradient_check.pdf`: vector figure for publication.
 - `index.html`: short browser-readable explanation for GitHub Pages.
+
+## Worked Comparison
+
+The [worked comparison](https://katatam.github.io/randomization/worked_comparison/)
+contains the full simulation and verification scripts, simulated participant
+data, saved results, and generated manuscript tables. Its README documents
+the baseline, outcome trend, alternative center configuration and selection
+scenario, the treatment effect, analysis models and Monte Carlo uncertainty.
+It runs independently of the manuscript source.
+
+## License
+
+The [decision guide](decision_guide/) includes its vector PDF and native
+LaTeX/TikZ source.
+
+The original tutorial software and accompanying software documentation are
+distributed under the [MIT license](LICENSE). Third party dependencies retain
+their respective licenses. Manuscript text and teaching materials retain
+their existing rights.

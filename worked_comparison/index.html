@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worked Comparison: Randomization Procedures</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #202a31; background: white;
+      max-width: 880px; margin: 40px auto; padding: 0 24px; line-height: 1.55; }
+    h1 { font-size: 2rem; line-height: 1.2; }
+    h2 { font-size: 1.3rem; font-weight: 400; margin-top: 2rem; }
+    a { color: #145ea8; }
+    pre { overflow-x: auto; padding: 14px; border: 1px solid #c9d0d5; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 9px 10px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid #d5dce3; font-weight: 400; }
+    th { background: #edf2f5; }
+    .files { columns: 2 280px; padding-left: 20px; }
+    .files li { margin-bottom: 10px; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <p><a href="../">Randomization tutorial companion materials</a></p>
+  <h1>Worked comparison</h1>
+  <p>Source code and saved results for the comparison of treatment allocation
+    balance, estimation, testing and recruitment conditions in
+    <em>Choosing and Evaluating Randomization Procedures: A Tutorial</em>.</p>
+  <p>The comparison uses 100 simulated participants in eight centers and 5,000
+    independent replicates per procedure and scenario. It evaluates complete
+    randomization, an unstratified Wei urn, a stratified Wei urn and
+    covariate-adaptive randomization. All target equal allocation.</p>
+
+  <h2>Simulation scenarios</h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Change from baseline</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td>Uneven center enrollment and prognostic baseline covariates.</td></tr>
+      <tr><td>Outcome trend</td><td>A linear change from -1 to +1 across recruitment.
+        Analyses also evaluate adjustment for recruitment order.</td></tr>
+      <tr><td>Alternative centers</td><td>12 or 13 participants per center.
+        Reassignment changes center sizes and their covariate associations.</td></tr>
+      <tr><td>Selection scenario</td><td>Before allocation, an unmeasured prognostic
+        characteristic depends on which treatment has fewer previous assignments
+        in that center. Its outcome contribution is +0.5 when A has fewer,
+        -0.5 when B has fewer, and zero at ties.</td></tr>
+      <tr><td>Prognostic sensitivity</td><td>The baseline covariate contributions
+        to expected outcomes are removed.</td></tr>
+    </tbody>
+  </table>
+  <p>The continuous outcome has independent standard normal errors. The null
+    treatment effect is zero. Under the alternative, treatment A adds 0.5 outcome
+    units relative to B. The analyses use ordinary least squares, with and
+    without adjustment for baseline covariates and center.</p>
+  <p>Correct guess probability uses previous assignments within the current
+    center, applying the same convergence strategy as
+    <a href="../figure1_balance_unpredictability/">Figure 1</a>. Predictions
+    favor the underrepresented treatment, with random guesses at ties.
+    The selection scenario evaluates specified assumptions about access to
+    this history and discretion over recruitment.</p>
+
+  <h2>Source and results</h2>
+  <p><a href="README.md">Full methods, file descriptions and reproduction instructions</a>
+    are also available in the
+    <a href="https://github.com/katatam/randomization/tree/main/worked_comparison">GitHub source folder</a>.</p>
+  <ul class="files">
+    <li><a href="worked_design_comparison.R">Baseline simulation</a></li>
+    <li><a href="worked_comparison_scenarios.R">Additional scenarios</a></li>
+    <li><a href="worked_example_setup.R">Participant data and allocation setup</a></li>
+    <li><a href="render_worked_comparison.R">Table renderer</a></li>
+    <li><a href="verify_worked_comparison.R">Baseline checks</a></li>
+    <li><a href="verify_worked_scenarios.R">Scenario checks</a></li>
+    <li><a href="verify_convergence_guessing.R">Guessing strategy checks</a></li>
+    <li><a href="simulation_session.txt">Recorded R environment</a></li>
+    <li><a href="simulated_participants_baseline.csv">Baseline participant data</a></li>
+    <li><a href="simulated_participants_alternative_centers.csv">Alternative center data</a></li>
+    <li><a href="worked_comparison_allocation.csv">Baseline allocation results</a></li>
+    <li><a href="worked_comparison_inference.csv">Baseline inference results</a></li>
+    <li><a href="worked_comparison_scenarios_allocation.csv">Alternative center allocation results</a></li>
+    <li><a href="worked_comparison_scenarios_inference.csv">Scenario inference results</a></li>
+    <li><a href="worked_comparison_paired.csv">Baseline paired comparisons</a></li>
+    <li><a href="worked_comparison_scenarios_paired.csv">Scenario paired comparisons</a></li>
+    <li><a href="worked_comparison_replicates.rds">Baseline replicate data</a></li>
+    <li><a href="worked_comparison_scenarios_replicates.rds">Scenario replicate data</a></li>
+  </ul>
+  <h2>Reproduction</h2>
+  <p>The original environment used R 4.5.1, randomizeR 3.0.2, Minirand 0.1.3
+    and dplyr 1.1.4. The scripts run from this folder, independently of the
+    unpublished manuscript.</p>
+  <pre><code>Rscript worked_design_comparison.R
+Rscript verify_worked_comparison.R
+Rscript verify_worked_scenarios.R
+Rscript verify_convergence_guessing.R</code></pre>
+  <p>The saved summaries include Monte Carlo standard errors calculated across
+    independent replicates. Paired comparisons account for the shared outcome
+    errors within each replicate. Rejection under the alternative is interpreted
+    alongside type I error control, bias and confidence interval coverage.
+    The reported uncertainty is conditional on the selected simulation setting.</p>
+  <p>Original tutorial software is distributed under the <a href="../LICENSE">MIT license</a>.
+    OpenAI Codex assisted with development and debugging of the simulation and
+    verification code. The accompanying checks compare calculations with standard
+    R regression fits, direct summary calculations and exact benchmarks.</p>
+</body>
+</html>
