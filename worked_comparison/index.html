@@ -32,19 +32,21 @@
 
   <h2>Simulation scenarios</h2>
   <table>
-    <thead><tr><th>Setting</th><th>Change from baseline</th></tr></thead>
+    <thead><tr><th>Setting</th><th>Specification</th></tr></thead>
     <tbody>
-      <tr><td>Baseline</td><td>Uneven center enrollment and prognostic baseline covariates.</td></tr>
-      <tr><td>Outcome trend</td><td>A linear change from -1 to +1 across recruitment.
+      <tr><td>Reference scenario</td><td>Uneven center enrollment and prognostic baseline covariates.</td></tr>
+      <tr><td>Outcome trend</td><td>Offsets increasing linearly from -1 to +1 are added
+        to the reference outcome means, equally for both treatments.
         Analyses also evaluate adjustment for recruitment order.</td></tr>
-      <tr><td>Alternative centers</td><td>12 or 13 participants per center.
+      <tr><td>Alternative center recruitment</td><td>12 or 13 participants per center.
         Reassignment changes center sizes and their covariate associations.</td></tr>
-      <tr><td>Selection scenario</td><td>Before allocation, an unmeasured prognostic
+      <tr><td>Selection bias</td><td>Before allocation, an unmeasured prognostic
         characteristic depends on which treatment has fewer previous assignments
         in that center. Its outcome contribution is +0.5 when A has fewer,
-        -0.5 when B has fewer, and zero at ties.</td></tr>
-      <tr><td>Prognostic sensitivity</td><td>The baseline covariate contributions
-        to expected outcomes are removed.</td></tr>
+        -0.5 when B has fewer, and zero at ties. The scenario assumes that recruitment
+        does not respond to random guesses at ties.</td></tr>
+      <tr><td>No prognostic effects</td><td>The covariate contributions to expected
+        outcomes are removed, retaining assignments and random errors.</td></tr>
     </tbody>
   </table>
   <p>The continuous outcome has independent standard normal errors. The null
@@ -57,29 +59,36 @@
     favor the underrepresented treatment, with random guesses at ties.
     The selection scenario evaluates specified assumptions about access to
     this history and discretion over recruitment.</p>
+  <p>Under complete randomization, the exact correct guess probability is 0.5.
+    The reported simulation estimates are retained and can differ from this
+    benchmark through Monte Carlo variability.</p>
+  <p>In the no prognostic effects scenario, the adjusted regression still includes
+    the same covariates. Removing their contributions from outcomes changes the
+    fitted covariate coefficients while leaving the treatment coefficient and
+    residuals unchanged. The identical adjusted results follow from this construction.</p>
 
   <h2>Source and results</h2>
   <p><a href="README.md">Full methods, file descriptions and reproduction instructions</a>
     are also available in the
     <a href="https://github.com/katatam/randomization/tree/main/worked_comparison">GitHub source folder</a>.</p>
   <ul class="files">
-    <li><a href="worked_design_comparison.R">Baseline simulation</a></li>
+    <li><a href="worked_design_comparison.R">Reference simulation and scenario runner</a></li>
     <li><a href="worked_comparison_scenarios.R">Additional scenarios</a></li>
     <li><a href="worked_example_setup.R">Participant data and allocation setup</a></li>
     <li><a href="render_worked_comparison.R">Table renderer</a></li>
-    <li><a href="verify_worked_comparison.R">Baseline checks</a></li>
+    <li><a href="verify_worked_comparison.R">Reference scenario checks</a></li>
     <li><a href="verify_worked_scenarios.R">Scenario checks</a></li>
     <li><a href="verify_convergence_guessing.R">Guessing strategy checks</a></li>
     <li><a href="simulation_session.txt">Recorded R environment</a></li>
-    <li><a href="simulated_participants_baseline.csv">Baseline participant data</a></li>
+    <li><a href="simulated_participants_baseline.csv">Reference participant data</a></li>
     <li><a href="simulated_participants_alternative_centers.csv">Alternative center data</a></li>
-    <li><a href="worked_comparison_allocation.csv">Baseline allocation results</a></li>
-    <li><a href="worked_comparison_inference.csv">Baseline inference results</a></li>
+    <li><a href="worked_comparison_allocation.csv">Reference allocation results</a></li>
+    <li><a href="worked_comparison_inference.csv">Reference estimation and testing results</a></li>
     <li><a href="worked_comparison_scenarios_allocation.csv">Alternative center allocation results</a></li>
     <li><a href="worked_comparison_scenarios_inference.csv">Scenario inference results</a></li>
-    <li><a href="worked_comparison_paired.csv">Baseline paired comparisons</a></li>
+    <li><a href="worked_comparison_paired.csv">Reference paired comparisons</a></li>
     <li><a href="worked_comparison_scenarios_paired.csv">Scenario paired comparisons</a></li>
-    <li><a href="worked_comparison_replicates.rds">Baseline replicate data</a></li>
+    <li><a href="worked_comparison_replicates.rds">Reference replicate data</a></li>
     <li><a href="worked_comparison_scenarios_replicates.rds">Scenario replicate data</a></li>
   </ul>
   <h2>Reproduction</h2>

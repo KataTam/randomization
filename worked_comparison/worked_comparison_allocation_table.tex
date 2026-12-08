@@ -7,15 +7,15 @@
 \label{tab:worked-allocation}
 \begin{tabular}{lrrrrr}
 \hline
-Procedure & \shortstack{Final\\imbalance} & \shortstack{Maximum\\cumulative\\treatment count\\imbalance} & \shortstack{Mean\\within-center\\imbalance} & \shortstack{Maximum\\absolute\\SMD} & \shortstack{Convergence\\correct guess\\probability} \\
+Procedure & \shortstack{Final\\allocation\\imbalance} & \shortstack{Maximum\\cumulative\\treatment count\\imbalance} & \shortstack{Mean\\within-center\\allocation\\imbalance} & \shortstack{Maximum\\absolute\\SMD} & \shortstack{Convergence\\correct guess\\probability} \\
 \hline
-\multicolumn{6}{l}{\textit{Baseline: uneven center enrollment}} \\
+\multicolumn{6}{l}{\textit{Reference scenario: uneven center enrollment}} \\
 Complete & 8.02 (0.09) & 12.12 (0.07) & 2.584 (0.011) & 0.273 (0.002) & 0.4993 (0.0006) \\
 Unstratified urn & 4.63 (0.05) & 8.62 (0.04) & 2.421 (0.010) & 0.271 (0.002) & 0.5110 (0.0006) \\
 Stratified urn & 5.30 (0.06) & 9.55 (0.05) & 1.781 (0.007) & 0.268 (0.002) & 0.5533 (0.0005) \\
 Covariate-adaptive & 3.12 (0.04) & 7.24 (0.03) & 1.764 (0.008) & 0.228 (0.002) & 0.5602 (0.0006) \\
 \hline
-\multicolumn{6}{l}{\textit{Alternative: 12 or 13 participants per center}} \\
+\multicolumn{6}{l}{\textit{Alternative center recruitment: 12 or 13 participants per center}} \\
 Complete & 8.02 (0.09) & 12.12 (0.07) & 2.845 (0.011) & 0.273 (0.002) & 0.4984 (0.0006) \\
 Unstratified urn & 4.63 (0.05) & 8.62 (0.04) & 2.711 (0.011) & 0.271 (0.002) & 0.5074 (0.0006) \\
 Stratified urn & 5.38 (0.06) & 9.70 (0.05) & 1.891 (0.007) & 0.269 (0.002) & 0.5603 (0.0005) \\
@@ -24,6 +24,6 @@ Covariate-adaptive & 3.21 (0.04) & 7.44 (0.03) & 2.033 (0.009) & 0.226 (0.002) &
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-Final imbalance is the absolute treatment count difference at the end of recruitment. Maximum cumulative treatment count imbalance is the largest absolute difference over all enrollment steps and summarizes temporal imbalance. Mean within-center imbalance is the average absolute treatment count difference across all eight centers in each sequence, giving each center equal weight. It is expressed in participant numbers. The maximum absolute standardized mean difference (SMD) is taken across age, numeric disease stage, and the binary baseline covariate. The convergence strategy guesses the treatment with fewer previous assignments within the current center, with random guesses at ties contributing 0.5. It uses no knowledge of the allocation rule or other centers' histories. Success is averaged across participants within sequences and then across sequences.
+Final treatment allocation imbalance is \(\lvert D_n\rvert\). Maximum cumulative treatment count imbalance, \(D_n^{\max}\), summarizes temporal imbalance. Within-center treatment allocation imbalance is the absolute difference between the numbers assigned to A and B in a center at the end of recruitment. Its mean gives each of the eight centers equal weight. These imbalance measures are expressed in participant numbers. The maximum absolute standardized mean difference (SMD) is taken across age, numeric disease stage, and the binary baseline covariate. The convergence strategy guesses the treatment with fewer previous assignments within the current center, with random guesses at ties contributing 0.5. It uses no knowledge of the allocation rule or other centers' histories. Success is averaged across participants within sequences and then across sequences. Under complete randomization, the exact correct guess probability is 0.5 in both center configurations. The reported simulation estimates fluctuate around this benchmark.
 \end{minipage}
 \end{table}

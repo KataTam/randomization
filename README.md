@@ -9,6 +9,12 @@ resources of the randomization tutorial.
 - Comparing complete and restricted procedures: `compare_rand/`
 - Randomization Design Lab: `Randomization_Design_Lab/`
 
+The Design Lab combines allocation diagnostics with binary outcome simulations
+of bias, empirical standard error, confidence interval coverage, and rejection
+rates. Predictability uses the manuscript's center-specific convergence strategy.
+The app's generated enrollment streams and binary outcomes differ from the fixed
+participant datasets and continuous outcomes in the worked comparison.
+
 Published app URLs:
 
 - <https://katatam.github.io/randomization/complete_rand/>
@@ -48,14 +54,18 @@ That folder includes:
 The [worked comparison](https://katatam.github.io/randomization/worked_comparison/)
 contains the full simulation and verification scripts, simulated participant
 data, saved results, and generated manuscript tables. Its README documents
-the baseline, outcome trend, alternative center configuration and selection
-scenario, the treatment effect, analysis models and Monte Carlo uncertainty.
+the reference scenario, outcome trend, alternative center recruitment, selection
+bias, and no prognostic effects scenarios, along with the treatment effect,
+analysis models and Monte Carlo uncertainty.
 It runs independently of the manuscript source.
 
 ## Decision Guide
 
 The [decision guide](decision_guide/) includes its vector PDF and native
 LaTeX/TikZ source.
+
+The guide evaluates allocation and analysis jointly, including bias, confidence
+interval coverage, type I error, precision or power, and recruitment safeguards.
 
 ## License
 

@@ -7,8 +7,8 @@ args <- commandArgs(trailingOnly = TRUE)
 M <- if (length(args)) as.integer(args[1]) else 5000L
 stopifnot(is.finite(M), M >= 20)
 example <- new.env()
-if (file.exists("randomization_tutorial_261014.tex")) {
-  lines <- readLines("randomization_tutorial_261014.tex", warn = FALSE)
+if (file.exists("randomization_tutorial_261208.tex")) {
+  lines <- readLines("randomization_tutorial_261208.tex", warn = FALSE)
   for (label in c("lst:toy-data", "lst:car-setup", "lst:car-min")) {
     first <- grep(paste0("label={", label, "}"), lines, fixed = TRUE)
     stopifnot(length(first) == 1)

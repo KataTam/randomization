@@ -15,11 +15,13 @@ of four, uses equal weights for age category, disease stage category and center,
 and assigns the treatment favored by the imbalance criterion with probability
 0.64. The setup script retains the exact manuscript code and cutpoints.
 
-The baseline has uneven center enrollment. Separate scenarios add a linear
-outcome trend from -1 to +1, redistribute enrollment to 12 or 13 participants
-per center, or introduce recruitment influenced by previous assignments.
-The sensitivity analysis removing baseline prognostic effects is also retained.
-These are illustrative settings with one factor varied at a time.
+The reference scenario has uneven center enrollment. Four variations are
+examined separately: an outcome trend, alternative center recruitment,
+selection bias, and no prognostic effects. The outcome trend adds offsets
+from -1 to +1 to the reference outcome means, equally for both treatments.
+Alternative center recruitment redistributes enrollment to 12 or 13 participants
+per center. Reassigning center labels also changes their covariate associations.
+The selection bias scenario links recruitment to previous assignments.
 
 The outcome is continuous, with independent standard normal errors and fixed
 baseline covariate contributions. Treatment A adds 0.5 outcome units relative
@@ -41,6 +43,21 @@ a stress scenario conditional on access to allocation history and discretion
 over recruitment. Even with complete randomization, earlier assignments can
 influence later participants' prognosis under this mechanism.
 
+At tied counts, random guesses contribute expected success 0.5 to the
+predictability summary. The selection scenario assumes that recruitment does
+not respond to those random guesses, giving an outcome shift of zero.
+The exact correct guess probability under complete randomization is 0.5.
+The reported estimates are retained simulation results and can differ from
+this benchmark through Monte Carlo variability.
+
+The no prognostic effects scenario removes the contributions of age, sex,
+disease stage, and center from each outcome while retaining assignments and
+random errors. The adjusted regression includes all these variables. Removing
+their contributions changes the fitted covariate coefficients and leaves the
+treatment coefficient and residuals unchanged. Its standard error, confidence
+interval, and test result therefore also remain unchanged. This exact agreement
+follows from the construction of the paired datasets.
+
 ## Reproduction
 
 The original run used R 4.5.1, randomizeR 3.0.2, Minirand 0.1.3 and dplyr 1.1.4.
@@ -56,12 +73,11 @@ install.packages(c("randomizeR", "Minirand", "dplyr"))
 Rscript worked_design_comparison.R
 ```
 
-This regenerates the baseline and all scenarios, saved CSV and RDS results,
+This regenerates the reference scenario and all variations, saved CSV and RDS results,
 and the three manuscript tables. The public setup file supplies the dataset
 and allocation functions extracted from the manuscript. A separate copy of the
-manuscript is unnecessary. The baseline allocation and outcome error seeds are
-20261019 and 20261020. Alternative center data and allocations use 20261104
-and 20261105.
+manuscript is unnecessary. The scripts record the random seeds used for
+allocations, outcome errors, and the alternative center configuration.
 
 A short execution check can use `Rscript worked_design_comparison.R 20`.
 This writes files with a `worked_comparison_test_20` prefix and leaves the
